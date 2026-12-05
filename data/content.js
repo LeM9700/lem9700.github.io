@@ -298,56 +298,91 @@ window.PORTFOLIO = {
     {
       id: 'luna',
       name: 'luna-bot',
-      kind: { fr: 'Agent conversationnel à mémoire long terme', en: 'Conversational agent with long-term memory' },
-      state: { fr: 'Repo public', en: 'Public repo' },
+      kind: { fr: 'Agent conversationnel à mémoire sémantique', en: 'Conversational agent with semantic memory' },
+      state: { fr: 'Prototype, repo public', en: 'Prototype, public repo' },
       live: false,
-      tags: ['FastAPI', 'LangChain', 'Node.js', 'PostgreSQL', 'Stripe'],
+      tags: ['FastAPI', 'LangChain', 'pgvector', 'Node.js', 'React', 'Docker Compose', 'Stripe'],
       points: [
-        { fr: 'Mémoire à deux niveaux : historique de session et résumés persistants réinjectés dans le contexte.', en: 'Two-level memory: session history plus persistent summaries injected back into context.' },
-        { fr: "Bot Telegram en Node.js découplé de l'API Python.", en: 'Node.js Telegram bot decoupled from the Python API.' },
-        { fr: 'Abonnement Stripe piloté par webhooks, activation et résiliation automatiques.', en: 'Stripe subscription driven by webhooks, with automatic activation and cancellation.' }
+        { fr: 'Mémoire sémantique : extraction par LLM, déduplication au-delà de 92 % de similarité, rappel classé par similarité × importance (pgvector).', en: 'Semantic memory: LLM extraction, deduplication above 92% similarity, recall ranked by similarity × importance (pgvector).' },
+        { fr: 'Boucle d’amélioration des prompts : analyse des conversations, nouvelle version proposée, activée seulement après validation humaine.', en: 'Prompt improvement loop: conversation analysis, new version proposed, activated only after human approval.' },
+        { fr: 'Sept services FastAPI et Node.js orchestrés avec Docker Compose, interface web React de pilotage.', en: 'Seven FastAPI and Node.js services orchestrated with Docker Compose, React control panel.' },
+        { fr: 'Abonnement Stripe piloté par webhooks signés.', en: 'Stripe subscription driven by signed webhooks.' }
       ],
       repo: 'https://github.com/LeM9700/luna-bot',
       trace: {
-        title: { fr: 'Un message, avec mémoire', en: 'A message, with memory' },
+        title: { fr: 'Un message, avec mémoire sémantique', en: 'A message, with semantic memory' },
         steps: [
-          { k: 'message', v: { fr: 'Telegram → bot Node.js', en: 'Telegram → Node.js bot' } },
-          { k: 'context', v: { fr: 'résumés mémoire chargés depuis PostgreSQL', en: 'memory summaries loaded from PostgreSQL' } },
-          { k: 'chain', v: 'LangChain → LLM' },
-          { k: 'reply', v: { fr: "réponse renvoyée à l'utilisateur", en: 'reply sent back to the user' } },
-          { k: 'memory', v: { fr: 'résumé de session mis à jour', en: 'session summary updated' } }
+          { k: 'message', v: { fr: 'Telegram → bot-service', en: 'Telegram → bot-service' } },
+          { k: 'extract', v: { fr: 'LLM : à retenir ? catégorie, importance', en: 'LLM: worth keeping? category, importance' } },
+          { k: 'dedup', v: { fr: 'ignoré si similarité > 92 %', en: 'skipped if similarity > 92%' } },
+          { k: 'recall', v: { fr: 'pgvector : similarité × importance', en: 'pgvector: similarity × importance' } },
+          { k: 'chain', v: { fr: 'souvenirs + état du companion → LLM', en: 'memories + companion state → LLM' } },
+          { k: 'log', v: { fr: 'conversation gardée pour l’analyse des prompts', en: 'conversation kept for prompt analysis' } }
         ],
-        foot: { fr: 'La mémoire long terme est résumée, pas stockée en brut : le contexte reste court et le coût maîtrisé.', en: 'Long-term memory is summarized, not stored raw: context stays short and cost stays under control.' }
+        foot: { fr: 'Seuls les souvenirs utiles à la question entrent dans le contexte : il reste court et le coût reste maîtrisé.', en: 'Only memories relevant to the question enter the context: it stays short and cost stays under control.' }
       },
       caseStudy: {
         context: {
-          fr: 'Un agent conversationnel qui oublie tout entre deux sessions n’offre pas d’expérience suivie. Garder tout l’historique dans le contexte, en revanche, fait exploser le coût et la latence.',
-          en: 'A conversational agent that forgets everything between sessions cannot offer a continuous experience. Keeping the full history in context, on the other hand, makes cost and latency explode.'
+          fr: 'Un agent conversationnel qui oublie tout entre deux sessions n’offre pas d’expérience suivie. Garder tout l’historique dans le contexte fait exploser le coût et la latence. Et un prompt système figé ne s’améliore jamais, même quand les conversations montrent ce qui ne marche pas.',
+          en: 'A conversational agent that forgets everything between sessions cannot offer a continuous experience. Keeping the full history in context makes cost and latency explode. And a fixed system prompt never improves, even when conversations show what does not work.'
         },
         approach: [
-          { fr: 'Un bot Telegram en Node.js qui ne gère que l’interface, et une API FastAPI qui porte la logique, la mémoire et la facturation.', en: 'A Node.js Telegram bot that only handles the interface, and a FastAPI service that owns logic, memory and billing.' },
-          { fr: 'Une chaîne LangChain qui reçoit, à chaque message, les résumés de mémoire de l’utilisateur.', en: 'A LangChain pipeline that receives the user’s memory summaries with every message.' },
-          { fr: 'Un abonnement Stripe dont l’état est piloté uniquement par les webhooks.', en: 'A Stripe subscription whose state is driven only by webhooks.' }
+          { fr: 'Un memory-service qui décide quoi retenir, déduplique et retrouve les souvenirs par recherche vectorielle.', en: 'A memory-service that decides what to keep, deduplicates and retrieves memories through vector search.' },
+          { fr: 'Un training-service qui analyse les conversations et propose des versions améliorées du prompt de chaque companion.', en: 'A training-service that analyzes conversations and proposes improved versions of each companion’s prompt.' },
+          { fr: 'Un bot Telegram, un paiement Stripe et une interface web React, chacun dans son service.', en: 'A Telegram bot, Stripe payments and a React web interface, each in its own service.' }
         ],
         decisions: [
           {
-            title: { fr: 'Résumer plutôt que tout stocker', en: 'Summarize instead of storing everything' },
-            choice: { fr: 'Historique brut en session, puis résumés persistants en PostgreSQL réinjectés à la session suivante.', en: 'Raw history during the session, then persistent summaries in PostgreSQL injected into the next one.' },
-            why: { fr: 'Un contexte court garde des réponses rapides et un coût par message prévisible.', en: 'A short context keeps replies fast and the cost per message predictable.' },
-            tradeoff: { fr: 'Un résumé perd des détails : certains faits précis peuvent disparaître.', en: 'A summary loses detail: some specific facts can get dropped.' }
+            title: { fr: 'Mémoire sémantique plutôt que résumés', en: 'Semantic memory instead of summaries' },
+            choice: { fr: 'Chaque information utile devient un souvenir catégorisé, avec embedding, importance et déduplication.', en: 'Each useful piece of information becomes a categorized memory, with an embedding, an importance score and deduplication.' },
+            why: { fr: 'Retrouver le bon souvenir au bon moment vaut mieux qu’un résumé qui perd les détails.', en: 'Finding the right memory at the right time beats a summary that loses details.' },
+            tradeoff: { fr: 'Un appel LLM et un embedding en plus par message, et des seuils (92 %, 0,65) à ajuster.', en: 'One extra LLM call and embedding per message, and thresholds (92%, 0.65) to tune.' }
           },
           {
-            title: { fr: 'Les webhooks comme source de vérité', en: 'Webhooks as the source of truth' },
-            choice: { fr: 'Le statut premium n’est activé ou retiré qu’à la réception des événements Stripe.', en: 'Premium status is only granted or removed when Stripe events arrive.' },
-            why: { fr: 'Le retour du navigateur après paiement peut être falsifié ou ne jamais arriver.', en: 'The browser redirect after payment can be spoofed or never arrive.' },
-            tradeoff: { fr: 'Quelques secondes de délai entre le paiement et l’accès.', en: 'A few seconds of delay between payment and access.' }
+            title: { fr: 'Prompts améliorés, jamais appliqués seuls', en: 'Improved prompts, never applied automatically' },
+            choice: { fr: 'Chaque proposition devient une version inactive, activée depuis l’interface web, avec retour possible au prompt d’origine.', en: 'Each proposal becomes an inactive version, activated from the web interface, with a way back to the original prompt.' },
+            why: { fr: 'Un prompt modifié change le comportement pour tous les utilisateurs : la décision doit rester humaine.', en: 'A changed prompt alters behavior for every user: the decision must stay human.' },
+            tradeoff: { fr: 'L’amélioration dépend d’une relecture manuelle, donc plus lente.', en: 'Improvement depends on a manual review, so it is slower.' }
+          },
+          {
+            title: { fr: 'Des microservices dès le prototype', en: 'Microservices from the prototype stage' },
+            choice: { fr: 'Mémoire, personnalité, chat, paiement et entraînement dans des services séparés, orchestrés avec Docker Compose.', en: 'Memory, personality, chat, payments and training in separate services, orchestrated with Docker Compose.' },
+            why: { fr: 'Chaque brique évolue et se remplace seule, par exemple changer de modèle d’embedding sans toucher au chat.', en: 'Each part evolves and can be replaced on its own, for example switching embedding models without touching chat.' },
+            tradeoff: { fr: 'Plus de complexité opérationnelle qu’un monolithe, et une authentification entre services encore à ajouter.', en: 'More operational complexity than a monolith, and inter-service authentication still to add.' }
           }
         ],
         limits: [
-          { fr: 'Le chiffrement protège le transport entre le bot et l’API. Ce n’est pas du chiffrement de bout en bout : le serveur traite les messages en clair.', en: 'Encryption protects transport between the bot and the API. It is not end-to-end encryption: the server processes messages in plain text.' },
-          { fr: 'Prochaine étape : mémoire sémantique avec recherche vectorielle (pgvector) pour retrouver les souvenirs pertinents plutôt que tout résumer.', en: 'Next step: semantic memory with vector search (pgvector) to retrieve relevant memories instead of summarizing everything.' }
+          { fr: 'Le module de chiffrement AES-256-GCM existe mais n’est pas encore branché : les messages circulent et sont stockés en clair.', en: 'The AES-256-GCM encryption module exists but is not wired in yet: messages travel and are stored in plain text.' },
+          { fr: 'Pas d’authentification entre services, et l’historique de session est gardé en mémoire.', en: 'No authentication between services, and session history is kept in memory.' },
+          { fr: 'Pas encore de tests automatisés.', en: 'No automated tests yet.' }
         ],
         status: { fr: 'Prototype fonctionnel, code public.', en: 'Working prototype, public code.' }
+      }
+    },
+    {
+      id: 'erp',
+      name: 'erp-intern-backend',
+      kind: { fr: 'API de suivi des stagiaires : pointage, tâches, validation', en: 'Intern management API: attendance, tasks, approvals' },
+      state: { fr: 'Repo public, 179 tests', en: 'Public repo, 179 tests' },
+      live: false,
+      tags: ['FastAPI', 'SQLAlchemy 2 async', 'PostgreSQL', 'S3 / R2', 'pytest'],
+      points: [
+        { fr: 'Règles de temps de travail appliquées côté serveur : durée maximale, pauses, compte-rendu obligatoire, repos de 12 h.', en: 'Working-time rules enforced server-side: maximum duration, breaks, mandatory report, 12-hour rest.' },
+        { fr: 'Tâches avec preuves photo, validation ou refus, commentaires, journal d’activité et KPIs admin.', en: 'Tasks with photo proof, approval or rejection, comments, activity log and admin KPIs.' },
+        { fr: 'Stockage S3 compatible (Cloudflare R2), uploads filtrés par type MIME, rate limiting sur la connexion.', en: 'S3-compatible storage (Cloudflare R2), MIME-filtered uploads, login rate limiting.' }
+      ],
+      repo: 'https://github.com/LeM9700/erp-intern-backend',
+      trace: {
+        title: { fr: 'Un départ de stagiaire', en: 'An intern clocking out' },
+        steps: [
+          { k: 'request', v: 'POST /attendance/clock-out' },
+          { k: 'auth', v: { fr: 'JWT vérifié, rôle INTERN', en: 'JWT verified, INTERN role' } },
+          { k: 'rule 4', v: { fr: 'compte-rendu ≥ 200 caractères', en: 'report ≥ 200 characters' } },
+          { k: 'rule 3', v: { fr: 'présence ≥ 30 min', en: 'present ≥ 30 min' } },
+          { k: 'close', v: { fr: 'session fermée, heure dans le fuseau de l’utilisateur', en: "session closed, time in the user's timezone" } },
+          { k: 'log', v: { fr: 'journal d’activité mis à jour', en: 'activity log updated' } }
+        ],
+        foot: { fr: 'Les règles vivent dans la couche service : aucun client ne peut les contourner.', en: 'Rules live in the service layer: no client can bypass them.' }
       }
     }
   ],
@@ -356,8 +391,8 @@ window.PORTFOLIO = {
     {
       title: { fr: 'Agents et LLM', en: 'Agents and LLMs' },
       text: {
-        fr: "Pipelines d'extraction par LLM (Claude) avec contrôles de schéma et validation humaine. Boucle de développement agentique spec, plan, exec, audit. Intégrations MCP.",
-        en: 'LLM extraction pipelines (Claude) with schema checks and human review. Agentic development loop: spec, plan, exec, audit. MCP integrations.'
+        fr: "Pipelines d'extraction par LLM (Claude) avec contrôles de schéma et validation humaine. Mémoire sémantique avec pgvector. Boucle de développement agentique spec, plan, exec, audit. Intégrations MCP.",
+        en: 'LLM extraction pipelines (Claude) with schema checks and human review. Semantic memory with pgvector. Agentic development loop: spec, plan, exec, audit. MCP integrations.'
       }
     },
     {
