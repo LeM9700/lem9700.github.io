@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malik El Boazzati, AI Engineer</title>
+<meta name="description" content="AI Engineer à Montpellier : systèmes agentiques et backends de production. Python, FastAPI, React, Flutter, PostgreSQL.">
+<meta property="og:title" content="Malik El Boazzati, AI Engineer">
+<meta property="og:description" content="Systèmes agentiques et backends de production. Agentic systems and production backends.">
+<meta property="og:image" content="https://github.com/LeM9700.png?size=600">
+<link rel="icon" href="https://github.com/LeM9700.png?size=64">
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  /* Message de secours : n'apparaît que si app.js ne démarre pas (fichiers manquants, erreur). */
+  #bootFallback { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 2rem; background: #EDF0F3; color: #16202E; font: 16px/1.5 system-ui, sans-serif; opacity: 0; animation: bootShow 0s 2.5s forwards; }
+  #bootFallback div { max-width: 34rem; }
+  @keyframes bootShow { to { opacity: 1; } }
+</style>
+<script src="data/content.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</head>
+<body>
+
+<div id="bootFallback" role="alert">
+  <div>
+    <p><strong>La page n'a pas pu se charger.</strong></p>
+    <p>index.html a besoin des dossiers <code>assets/</code> et <code>data/</code> placés à côté de lui. Si vous l'avez ouvert depuis une archive ou seul, décompressez tout le dossier puis rouvrez index.html.</p>
+    <p>Profil complet : <a href="https://github.com/LeM9700">github.com/LeM9700</a></p>
+  </div>
+</div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <ul class="loader-log" id="loaderLog"></ul>
+  <button class="loader-skip" id="loaderSkip" type="button"></button>
+</div>
+
+<div class="onboard" id="onboard" role="dialog" aria-modal="true" aria-labelledby="onboardTitle" hidden>
+  <div class="onboard-card">
+    <h2 id="onboardTitle"></h2>
+    <p id="onboardText"></p>
+    <div class="choices" id="choices"></div>
+    <button class="onboard-skip" id="onboardSkip" type="button" data-persona="default"></button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#top" id="brand"></a>
+    <nav class="nav" aria-label="Sections" id="nav"></nav>
+    <button class="persona-btn" id="personaBtn" type="button" aria-haspopup="dialog"></button>
+    <button class="lang-btn" id="langBtn" type="button"></button>
+  </div>
+</header>
+
+<main id="top">
+  <div id="home">
+    <div class="hero">
+      <div>
+        <img class="avatar" id="avatar" alt="" width="104" height="104" hidden>
+        <h1 id="heroName"></h1>
+        <p class="role" id="heroRole"></p>
+        <p class="intro" id="heroIntro"></p>
+        <div class="hero-links" id="heroLinks"></div>
+      </div>
+
+      <div class="trace" id="trace">
+        <div class="trace-tabs" role="tablist" id="traceTabs"></div>
+        <div class="trace-body" role="tabpanel" id="tracePanel">
+          <div class="trace-meta">
+            <span id="traceTitle"></span>
+            <button class="trace-replay" id="traceReplay" type="button"></button>
+          </div>
+          <ol class="trace-list" id="traceList"></ol>
+          <p class="trace-foot" id="traceFoot"></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="sections"></div>
+  </div>
+
+  <article class="case" id="caseView" hidden></article>
+
+  <div class="contact" id="contact"></div>
+</main>
+
+<footer id="footer"></footer>
+
+<noscript><p style="padding:1.5rem">Cette page a besoin de JavaScript. Profil complet : <a href="https://github.com/LeM9700">github.com/LeM9700</a>.</p></noscript>
+</body>
+</html>
