@@ -241,7 +241,8 @@ window.PORTFOLIO = {
         { fr: 'Isolation des données par schéma PostgreSQL, migrations Alembic appliquées à chaque tenant.', en: 'Data isolation with one PostgreSQL schema per tenant, Alembic migrations applied to every tenant.' },
         { fr: 'JWT, refresh tokens révocables, MFA TOTP pour les rôles admin, rate limiting.', en: 'JWT, revocable refresh tokens, TOTP MFA for admin roles, rate limiting.' },
         { fr: 'Worker asynchrone séparé, notifications temps réel via Redis pub/sub.', en: 'Separate async worker, real-time notifications through Redis pub/sub.' },
-        { fr: 'Test de charge k6, probes liveness et readiness, runbook de rollback.', en: 'k6 load test, liveness and readiness probes, rollback runbook.' }
+        { fr: 'Test de charge k6, probes liveness et readiness, runbook de rollback.', en: 'k6 load test, liveness and readiness probes, rollback runbook.' },
+        { fr: 'CI obligatoire avant merge (lint, tests sur PostgreSQL, MongoDB et Redis, audit hebdomadaire des dépendances) et 8 décisions d’architecture documentées (ADR).', en: 'CI required before merge (lint, tests on PostgreSQL, MongoDB and Redis, weekly dependency audit) and 8 documented architecture decisions (ADRs).' }
       ],
       repo: 'https://github.com/LeM9700/api-kitchen',
       trace: {
@@ -290,7 +291,7 @@ window.PORTFOLIO = {
         ],
         limits: [
           { fr: 'Le test de charge k6 établit une baseline de latence (p95), pas encore un test de rupture.', en: 'The k6 load test sets a latency baseline (p95), not yet a breaking-point test.' },
-          { fr: 'Prochaine étape : CI GitHub Actions avec badge, et ADR versionnées dans le repo.', en: 'Next step: GitHub Actions CI with a badge, and ADRs versioned in the repo.' }
+          { fr: 'Le calcul des statistiques journalières n’était pas planifié : bug trouvé en documentant l’architecture, corrigé et couvert par un test. Prochaine étape : une alerte quand un job planifié ne tourne plus.', en: 'Daily statistics were never scheduled: bug found while documenting the architecture, fixed and covered by a test. Next step: an alert when a scheduled job stops running.' }
         ],
         status: { fr: 'Backend complet, documenté module par module, avec runbook et politique de confidentialité.', en: 'Complete backend, documented module by module, with a runbook and a privacy policy.' }
       }
