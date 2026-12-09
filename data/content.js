@@ -173,13 +173,13 @@ window.PORTFOLIO = {
       id: 'tbb',
       name: 'tenant-breach-bench',
       kind: { fr: 'Benchmark et environnement RL : un agent LLM sait-il trouver et corriger des fuites entre tenants dans PostgreSQL ?', en: 'Benchmark and RL environment: can an LLM agent find and fix cross-tenant leaks in PostgreSQL?' },
-      state: { fr: 'Repo public, 181 tests, CI sur PostgreSQL 15 à 17', en: 'Public repo, 181 tests, CI on PostgreSQL 15 to 17' },
+      state: { fr: 'Repo public, 185 tests, CI sur PostgreSQL 15 à 17', en: 'Public repo, 185 tests, CI on PostgreSQL 15 to 17' },
       live: false,
       tags: ['Python', 'PostgreSQL', 'RLS', 'API Anthropic', 'Ollama', 'pytest', 'GitHub Actions'],
       points: [
         { fr: '8 familles de failles d’isolation réalistes, générées par graine : pas de par-cœur possible, résultats reproductibles.', en: '8 families of realistic isolation flaws, generated from a seed: no memorisation, reproducible results.' },
         { fr: 'Récompense binaire vérifiée par des sondes SQL, sans juge LLM : la fuite doit être fermée et l’application doit encore marcher.', en: 'Binary reward checked by SQL probes, no LLM judge: the leak must be closed and the application must still work.' },
-        { fr: 'Claude Haiku 5.5 à 95 %, Sonnet 5.5 à 99 % : les deux ratent la même faille, en raisonnant sur l’état présent plutôt que sur ce qu’un attaquant peut construire.', en: 'Claude Haiku 5.5 at 95%, Sonnet 5.5 at 99%: both miss the same flaw, reasoning about the present state rather than what an attacker can build.' },
+        { fr: 'Claude Sonnet 5.5 à 99 %, Haiku 5.5 à 95 % mais 57 % sur la propriété des tables ; les deux ratent la même faille. Qwen 2.5 7B : 0 épisode compromis résolu, point de départ du fine-tuning.', en: 'Claude Sonnet 5.5 at 99%, Haiku 5.5 at 95% but 57% on table ownership; both miss the same flaw. Qwen 2.5 7B solves no breached episode, the starting point for fine-tuning.' },
         { fr: 'Biais de mesure audités et corrigés en public : faux négatif du vérificateur, faille non notée, réponses tronquées. Changelog et ADR à l’appui.', en: 'Measurement biases audited and fixed in public: verifier false negative, unscored leak, truncated responses. Changelog and ADRs included.' }
       ],
       repo: 'https://github.com/LeM9700/tenant-breach-bench',
