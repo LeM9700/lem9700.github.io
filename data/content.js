@@ -6,6 +6,7 @@
  *
  * - Ajouter un projet          → une entrée dans `projects` (ajouter `caseStudy` pour lui donner sa page)
  * - Ajouter une expérience     → une entrée dans `timeline` (la section « Parcours » apparaît dès la première entrée)
+ * - Lien vers le produit en ligne → `url` (et `urlLabel` optionnel) dans le projet
  * - Ajouter une certification  → une entrée dans `certifications` (`url` : page de vérification, optionnelle)
  * - Une section vide n'est jamais affichée.
  *
@@ -39,6 +40,7 @@ window.PORTFOLIO = {
       seeTrace: 'Voir la trace',
       seeCase: "Lire l'étude de cas",
       code: 'Code sur GitHub',
+      seeLive: 'Voir en ligne',
       privateCode: 'Code privé',
       contact: 'Contact',
       back: 'Retour au portfolio',
@@ -67,6 +69,7 @@ window.PORTFOLIO = {
       seeTrace: 'Show the trace',
       seeCase: 'Read the case study',
       code: 'Code on GitHub',
+      seeLive: 'See it live',
       privateCode: 'Private code',
       contact: 'Contact',
       back: 'Back to portfolio',
@@ -257,6 +260,22 @@ window.PORTFOLIO = {
       }
     },
     {
+      id: 'deen',
+      name: 'Deen',
+      kind: { fr: 'Application de pratique quotidienne : prière, Coran, Qibla, hadiths', en: 'Daily practice app: prayer times, Quran, Qibla, hadiths' },
+      state: { fr: 'Publiée sur l’App Store', en: 'Live on the App Store' },
+      live: true,
+      tags: ['Flutter', 'Firestore', 'GitHub Actions', 'TestFlight'],
+      points: [
+        { fr: 'Horaires de prière avec notifications, Coran traduit avec audio, boussole Qibla, hadiths sourcés, quiz ; interface en français, anglais et arabe.', en: 'Prayer times with notifications, translated Quran with audio, Qibla compass, sourced hadiths, quiz; French, English and Arabic interface.' },
+        { fr: 'Contenu servi seulement après relecture, règles Firestore en lecture seule avec refus par défaut ; aucun compte, aucune donnée collectée.', en: 'Content served only once reviewed, read-only Firestore rules with deny by default; no account, no data collected.' },
+        { fr: 'Planification des notifications isolée du plugin et testée (96 tests) ; build, signature et envoi TestFlight automatisés à chaque tag.', en: 'Notification planning isolated from the plugin and tested (96 tests); build, signing and TestFlight upload automated on every tag.' }
+      ],
+      repo: 'https://github.com/LeM9700/muslimApp',
+      url: 'https://apps.apple.com/us/app/deen-coran-hadith-qibla/id6817428500',
+      urlLabel: { fr: 'Voir sur l’App Store', en: 'See on the App Store' }
+    },
+    {
       id: 'kitchen',
       name: 'api-kitchen',
       kind: { fr: 'Backend SaaS multi-tenant pour la restauration', en: 'Multi-tenant SaaS backend for restaurants' },
@@ -411,6 +430,20 @@ window.PORTFOLIO = {
         ],
         foot: { fr: 'Les règles vivent dans la couche service : aucun client ne peut les contourner.', en: 'Rules live in the service layer: no client can bypass them.' }
       }
+    },
+    {
+      id: 'vitegourmand',
+      name: 'Vite & Gourmand',
+      kind: { fr: 'Commande de menus traiteur, projet du titre professionnel', en: 'Catering ordering app, certification project' },
+      state: { fr: 'Déployé, repos publics, 281 tests', en: 'Deployed, public repos, 281 tests' },
+      live: false,
+      tags: ['Flutter', 'FastAPI', 'PostgreSQL', 'MongoDB', 'JWT', 'GitHub Actions'],
+      points: [
+        { fr: 'App Flutter (web et mobile) et API FastAPI déployées sur Netlify et Railway.', en: 'Flutter app (web and mobile) and FastAPI API deployed on Netlify and Railway.' },
+        { fr: 'Trois rôles (client, employé, admin), cycle de vie des commandes, stocks et allergènes, emails transactionnels, statistiques agrégées dans MongoDB.', en: 'Three roles (customer, employee, admin), order lifecycle, stock and allergens, transactional emails, statistics aggregated in MongoDB.' },
+        { fr: '97 tests côté API, 184 côté app dont tests d’intégration, CI sur chaque push.', en: '97 API tests, 184 app tests including integration tests, CI on every push.' }
+      ],
+      repo: 'https://github.com/LeM9700/vite-gourmand-app'
     }
   ],
 

@@ -172,6 +172,7 @@
             <div class="project-actions">
               ${p.caseStudy ? `<a href="#/projets/${esc(p.id)}">${esc(ui('seeCase'))}</a>` : ''}
               ${p.trace ? `<button type="button" data-trace="${esc(p.id)}">${esc(ui('seeTrace'))}</button>` : ''}
+              ${p.url ? `<a href="${esc(safeUrl(p.url))}" target="_blank" rel="noopener">${p.urlLabel ? te(p.urlLabel) : esc(ui('seeLive'))}</a>` : ''}
               ${p.repo ? `<a href="${esc(safeUrl(p.repo))}">${esc(ui('code'))}</a>` : `<span>${esc(ui('privateCode'))}</span>`}
             </div>
           </div>
