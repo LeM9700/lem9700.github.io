@@ -469,7 +469,8 @@ window.PORTFOLIO = {
 
   certifications: [
     { title: { fr: 'Titre professionnel Développeur Web et Web Mobile', en: 'French state certification: Web and Mobile Web Developer' } },
-    { title: 'Google Cybersecurity Professional Certificate', issuer: 'Google, Coursera' },
+    { title: 'Google Cybersecurity Professional Certificate', issuer: 'Google, Coursera', year: 2026, url: 'https://coursera.org/verify/professional-cert/CJMGLCC4RW8L' },
+    { title: 'Google Generative AI Leader Professional Certificate', issuer: 'Google Cloud, Coursera', year: 2026, url: 'https://coursera.org/verify/professional-cert/8XU0PUH24ICB' },
     { title: 'Claude Code in Action', issuer: 'Anthropic Academy', year: 2026, url: 'https://verify.skilljar.com/c/h9x7qk6vev7b' },
     { title: 'Claude 101', issuer: 'Anthropic Academy', url: 'https://verify.skilljar.com/c/qrxpui8p36jv' },
     { title: 'Introduction to Claude Cowork', issuer: 'Anthropic Academy', url: 'https://verify.skilljar.com/c/8qcmkrcgkpf4' },
