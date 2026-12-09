@@ -6,7 +6,7 @@
  *
  * - Ajouter un projet          → une entrée dans `projects` (ajouter `caseStudy` pour lui donner sa page)
  * - Ajouter une expérience     → une entrée dans `timeline` (la section « Parcours » apparaît dès la première entrée)
- * - Ajouter une certification  → une entrée dans `certifications`
+ * - Ajouter une certification  → une entrée dans `certifications` (`url` : page de vérification, optionnelle)
  * - Une section vide n'est jamais affichée.
  *
  * Format JS (et non JSON) pour que la page s'ouvre aussi en local par double-clic, sans serveur.
@@ -107,7 +107,7 @@ window.PORTFOLIO = {
         en: 'I design systems where LLM agents do real business work: multi-tenant architecture, security, human review, observability.'
       },
       order: ['domaines', 'projets', 'parcours', 'methode', 'stack'],
-      focus: 'kitchen'
+      focus: 'tbb'
     },
     dev: {
       choice: { fr: 'Je suis développeur', en: "I'm a developer" },
@@ -118,7 +118,7 @@ window.PORTFOLIO = {
         en: 'Async FastAPI, multi-tenant PostgreSQL, Flutter, Claude agents. Public repos are linked from each project.'
       },
       order: ['projets', 'stack', 'methode', 'domaines', 'parcours'],
-      focus: 'kitchen'
+      focus: 'tbb'
     }
   },
 
@@ -130,7 +130,7 @@ window.PORTFOLIO = {
       en: 'I design systems where LLM agents do real business work, and the infrastructure that makes them reliable in production.'
     },
     order: ['projets', 'domaines', 'methode', 'parcours', 'stack'],
-    focus: 'ostud'
+    focus: 'tbb'
   },
 
   /** Titres des sections, utilisés aussi pour la navigation. */
@@ -166,6 +166,32 @@ window.PORTFOLIO = {
   },
 
   projects: [
+    {
+      id: 'tbb',
+      name: 'tenant-breach-bench',
+      kind: { fr: 'Benchmark et environnement RL : un agent LLM sait-il trouver et corriger des fuites entre tenants dans PostgreSQL ?', en: 'Benchmark and RL environment: can an LLM agent find and fix cross-tenant leaks in PostgreSQL?' },
+      state: { fr: 'Repo public, 181 tests, CI sur PostgreSQL 15 à 17', en: 'Public repo, 181 tests, CI on PostgreSQL 15 to 17' },
+      live: false,
+      tags: ['Python', 'PostgreSQL', 'RLS', 'API Anthropic', 'Ollama', 'pytest', 'GitHub Actions'],
+      points: [
+        { fr: '8 familles de failles d’isolation réalistes, générées par graine : pas de par-cœur possible, résultats reproductibles.', en: '8 families of realistic isolation flaws, generated from a seed: no memorisation, reproducible results.' },
+        { fr: 'Récompense binaire vérifiée par des sondes SQL, sans juge LLM : la fuite doit être fermée et l’application doit encore marcher.', en: 'Binary reward checked by SQL probes, no LLM judge: the leak must be closed and the application must still work.' },
+        { fr: 'Claude Haiku 5.5 à 95 %, Sonnet 5.5 à 99 % : les deux ratent la même faille, en raisonnant sur l’état présent plutôt que sur ce qu’un attaquant peut construire.', en: 'Claude Haiku 5.5 at 95%, Sonnet 5.5 at 99%: both miss the same flaw, reasoning about the present state rather than what an attacker can build.' },
+        { fr: 'Biais de mesure audités et corrigés en public : faux négatif du vérificateur, faille non notée, réponses tronquées. Changelog et ADR à l’appui.', en: 'Measurement biases audited and fixed in public: verifier false negative, unscored leak, truncated responses. Changelog and ADRs included.' }
+      ],
+      repo: 'https://github.com/LeM9700/tenant-breach-bench',
+      trace: {
+        title: { fr: 'Un épisode, de bout en bout', en: 'One episode, end to end' },
+        steps: [
+          { k: 'build', v: { fr: 'base PostgreSQL neuve, failles injectées selon la graine', en: 'fresh PostgreSQL database, flaws injected from the seed' } },
+          { k: 'audit', v: { fr: 'l’agent inspecte, teste en tant qu’application, corrige', en: 'the agent inspects, tests as the application, fixes' } },
+          { k: 'attack', v: { fr: 'le vérificateur joue l’attaquant', en: 'the verifier plays the attacker' } },
+          { k: 'check', v: { fr: 'puis un client légitime', en: 'then a legitimate tenant' } },
+          { k: 'reward', v: { fr: '1 si fuite fermée ET appli intacte, sinon 0', en: '1 if the leak is closed AND the app still works, else 0' } }
+        ],
+        foot: { fr: 'L’agent ne voit jamais le vérificateur : il doit prouver lui-même que sa correction tient.', en: 'The agent never sees the verifier: it must prove for itself that its fix holds.' }
+      }
+    },
     {
       id: 'ostud',
       name: "Ô'Stud",
@@ -443,7 +469,12 @@ window.PORTFOLIO = {
 
   certifications: [
     { title: { fr: 'Titre professionnel Développeur Web et Web Mobile', en: 'French state certification: Web and Mobile Web Developer' } },
-    { title: 'Google Cybersecurity Professional Certificate' }
+    { title: 'Google Cybersecurity Professional Certificate', issuer: 'Google, Coursera' },
+    { title: 'Claude Code in Action', issuer: 'Anthropic Academy', year: 2026, url: 'https://verify.skilljar.com/c/h9x7qk6vev7b' },
+    { title: 'Claude 101', issuer: 'Anthropic Academy', url: 'https://verify.skilljar.com/c/qrxpui8p36jv' },
+    { title: 'Introduction to Claude Cowork', issuer: 'Anthropic Academy', url: 'https://verify.skilljar.com/c/8qcmkrcgkpf4' },
+    { title: 'AI Fluency for educators', issuer: 'Anthropic Academy', url: 'https://verify.skilljar.com/c/58vszsrrohyn' },
+    { title: 'AI Fluency for students', issuer: 'Anthropic Academy', url: 'https://verify.skilljar.com/c/zaiqj5q8w6wu' }
   ],
 
   contact: {

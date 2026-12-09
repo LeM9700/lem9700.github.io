@@ -210,10 +210,22 @@
       const stack = hasStack ? `<div class="stack">${DATA.stack.map((g) => `
         <div><h3>${te(g.group)}</h3><ul>${g.items.map((i) => `<li>${te(i.name)}${i.note ? ` <small>${te(i.note)}</small>` : ''}</li>`).join('')}</ul></div>`).join('')}</div>` : '';
       const certs = hasCerts ? `<ul class="certs">${DATA.certifications.map((c) => `
-        <li><strong>${te(c.title)}</strong>${c.issuer || c.year ? ` <span class="issuer">${esc([t(c.issuer), c.year].filter(Boolean).join(', '))}</span>` : ''}</li>`).join('')}</ul>` : '';
+        <li><strong>${certTitle(c)}</strong>${c.issuer || c.year ? ` <span class="issuer">${esc([t(c.issuer), c.year].filter(Boolean).join(', '))}</span>` : ''}</li>`).join('')}</ul>` : '';
       return stack + certs;
     }
   };
+
+  /**
+   * Titre d'une certification, lié à sa page de vérification quand `url` est fourni.
+   * Seules les URL https sont acceptées : le contenu reste éditable sans risque d'injection de lien.
+   * @param {{title: string|object, url?: string}} c Entrée de `certifications`.
+   * @returns {string} HTML échappé.
+   */
+  function certTitle(c) {
+    const title = te(c.title);
+    if (!c.url || !/^https:\/\//.test(c.url)) return title;
+    return `<a href="${esc(c.url)}" target="_blank" rel="noopener">${title}</a>`;
+  }
 
   /** Sections effectivement rendues (clé → élément). */
   const renderedSections = new Map();
